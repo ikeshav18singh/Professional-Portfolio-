@@ -1,0 +1,237 @@
+/* --- Luxury Variable Setup --- */
+:root {
+    --gold: #d4af37;
+    --dark: #0a0a0a;
+    --card-bg: #111;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    transition: 0.3s ease;
+}
+
+body {
+    background: var(--dark);
+    color: #fff;
+    scroll-behavior: smooth;
+    line-height: 1.6;
+}
+
+/* --- Navbar & Hero (No Overlap) --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 8%;
+    background: rgba(0, 0, 0, 0.85);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 400;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(3rem, 8vw, 4.5rem);
+    margin-bottom: 10px;
+}
+
+.profession {
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 1.2rem;
+}
+
+.badge {
+    background: rgba(212, 175, 55, 0.1);
+    color: var(--gold);
+    padding: 5px 15px;
+    border-radius: 50px;
+    border: 1px solid var(--gold);
+    font-size: 0.8rem;
+}
+
+/* --- Spinning Interaction --- */
+.social-links {
+    margin-top: 20px;
+}
+
+.social-links a {
+    font-size: 2.2rem;
+    color: #fff;
+    margin: 0 15px;
+    display: inline-block;
+}
+
+.social-links a:hover {
+    color: var(--gold);
+    transform: translateY(-10px) rotate(360deg);
+    filter: drop-shadow(0 0 10px var(--gold));
+}
+
+/* --- Profile & Glow --- */
+.about-section {
+    padding: 100px 8%;
+    background: #080808;
+}
+
+.about-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+}
+
+.profile-frame {
+    position: relative;
+    width: 300px;
+    height: 380px;
+}
+
+.profile-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    position: relative;
+    z-index: 2;
+}
+
+.glow-ring {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border: 2px solid var(--gold);
+    border-radius: 25px;
+    opacity: 0.2;
+    animation: pulse 3s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        opacity: 0.5;
+        transform: scale(1.05);
+    }
+}
+
+.experience-box {
+    background: var(--card-bg);
+    padding: 25px;
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+    margin-top: 30px;
+}
+
+/* --- Skill Bars Animation --- */
+.skills-section {
+    padding: 100px 10%;
+    text-align: center;
+}
+
+.skills-container {
+    max-width: 800px;
+    margin: 40px auto;
+    text-align: left;
+}
+
+.skill-item {
+    margin-bottom: 30px;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #1a1a1a;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-line {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), #fff);
+    animation: loadBars 2s ease-out forwards;
+}
+
+@keyframes loadBars {
+    from {
+        width: 0;
+    }
+}
+
+/* --- Contact Form --- */
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    background: #111;
+    border: 1px solid #333;
+    color: #fff;
+    border-radius: 8px;
+}
+
+.contact-form input:focus {
+    border-color: var(--gold);
+    outline: none;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+}
+
+.send-btn {
+    background: var(--gold);
+    color: #000;
+    padding: 12px 35px;
+    border: none;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.send-btn:hover {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+    transform: scale(1.02);
+}
